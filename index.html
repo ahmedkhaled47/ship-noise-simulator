@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي ضوضاء الرفاصات البحرية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌊 محاكي ضوضاء الرفاصات البحرية 🚢</h1>
+        <p>اختر نوع السفينة وأدخل معاملات الرفاص لحساب السرعة ومستوى الضوضاء الصادرة.</p>
+    </header>
+
+    <main>
+        <div class="controls-panel">
+            <h2>إعدادات المحاكاة</h2>
+            
+            <label for="shipType">اختر نوع السفينة:</label>
+            <select id="shipType">
+                <option value="commercial">تجارية (ناقلة)</option>
+                <option value="warship">حربية (مُصممة للهدوء)</option>
+                <option value="fishing">صيد (صغيرة)</option>
+            </select>
+            
+            <h2>معاملات السرعة</h2>
+            <div class="speed-inputs">
+                <div class="input-group">
+                    <label for="inputRPM">عدد دورات الرفاص (RPM):</label>
+                    <input type="number" id="inputRPM" value="80" min="1" oninput="calculateSpeed()">
+                </div>
+                <div class="input-group">
+                    <label for="inputTPK">دورة لكل عقدة (TPK):</label>
+                    <input type="number" id="inputTPK" value="5.33" min="0.1" step="0.01" oninput="calculateSpeed()">
+                </div>
+            </div>
+
+            <label for="calculatedSpeed">السرعة المحسوبة (S = RPM / TPK):</label>
+            <div id="calculatedSpeed" class="calculated-value">-- عقدة (knot)</div>
+            
+            <button onclick="calculateNoise()">حساب مستوى الضوضاء</button>
+        </div>
+
+        <div class="results-panel">
+            <h2>نتائج الضوضاء</h2>
+            <p>مستوى ضوضاء المصدر المحسوب (Source Level):</p>
+            <div id="noiseLevelDisplay" class="noise-display">-- ديسيبل (dB re 1 µPa @ 1m)</div>
+            
+            <h3>تصور بياني (مبسط)</h3>
+            <div id="visualizer" class="visualizer">
+                <div id="noiseBar" class="noise-bar"></div>
+            </div>
+            <p id="noiseComment" class="comment"></p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 محاكي صوتيات بحرية</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
